@@ -3,9 +3,57 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>ChapterOne - Home</title>
+    <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-    
-</body>
-</html>
+
+<header class="navbar">
+    <a href="index.html" class="logo">ChapterOne</a>
+
+    <nav class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="books.html">Books</a>
+        <a href="cart.html" class="cart-link">
+            Cart (<span id="cart-count">0</span>)
+        </a>
+        <a href="login.html">Login</a>
+        <a href="register.html">Register</a>
+    </nav>
+</header>
+
+<main>
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Every Book Begins a New Chapter.</h1>
+            <p>Discover your next favorite story with ChapterOne.</p>
+            <a href="books.html" class="btn">Explore Books</a>
+        </div>
+
+        <div class="hero-image">
+            <img src="https://images.unsplash.com/photo-1507842217343-583bb7270b66"
+                 alt="Beautiful library">
+        </div>
+    </section>
+
+    <section class="slider">
+        <div class="slide active">
+            <img src="https://images.unsplash.com/photo-1512820790803-83ca734da794"
+                 alt="Books">
+        </div>
+
+        <div class="slide">
+            <img src="https://images.unsplash.com/photo-1519682337058-a94d519337bc"
+                 alt="Reading books">
+        </div>
+
+        <div class="slide">
+            <img src="https://images.unsplash.com/photo-1506880018603-83d5b814b5a6"
+                 alt="Open book">
+        </div>
+
+        <div class="slider-controls">
+            <button id="prev-slide" class="btn">Previous</button>
+            <button id="next-slide" class="btn">Next</button>
+        </div>
+    </section>
