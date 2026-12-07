@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 
@@ -6,6 +7,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>ChapterOne - Books</title>
     <link rel="stylesheet" href="css/style.css">
+    <script src="js/script.js" defer></script>
 </head>
 
 <body>
@@ -15,7 +17,8 @@
 
         <nav class="nav-links">
             <a href="index.html">Home</a>
-            <a href="books.html">Books</a>
+            <a href="books.html" class="active">Books</a>
+            <a href="shop.html">Lifestyle Shop</a>
             <a href="cart.html" class="cart-link">
                 Cart (<span id="cart-count">0</span>)
             </a>
@@ -24,125 +27,286 @@
         </nav>
     </header>
 
-    <main>
-        <section class="page-section">
-            <h1 class="section-title">Our Books</h1>
+    <main class="editorial-page">
 
-            <div class="search-section">
-                <input type="text" id="search-book" placeholder="Search books or authors...">
-            </div>
-
-            <div class="books-container">
-
-                <article class="book-card">
-                    <img src="images/book4.png" alt="The Great Gatsby">
-                    <h3>The Great Gatsby</h3>
-                    <p class="author">F. Scott Fitzgerald</p>
-                    <p class="price">€12.99</p>
-                    <button class="btn add-to-cart" data-id="1" data-title="The Great Gatsby" data-price="12.99">
-                        Add to Cart
-                    </button>
-                </article>
-
-                <!-- Book 2 - The Alchemist -->
-                <article class="book-card">
-                    <img src="images/book5.png" alt="The Alchemist">
-                    <h3>The Alchemist</h3>
-                    <p class="author">Paulo Coelho</p>
-                    <p class="price">€11.99</p>
-                    <button class="btn add-to-cart" data-id="2" data-title="The Alchemist" data-price="11.99">
-                        Add to Cart
-                    </button>
-                </article>
-
-                <!-- Book 3 - Pride and Prejudice -->
-                <article class="book-card">
-                    <img src="images/book6.png" alt="Pride and Prejudice">
-                    <h3>Pride and Prejudice</h3>
-                    <p class="author">Jane Austen</p>
-                    <p class="price">€14.50</p>
-                    <button class="btn add-to-cart" data-id="3" data-title="Pride and Prejudice" data-price="14.50">
-                        Add to Cart
-                    </button>
-                </article>
-
-                <!-- Book 4 - Atomic Habits -->
-                <article class="book-card">
-                    <img src="images/book7.png" alt="Atomic Habits">
-                    <h3>Atomic Habits</h3>
-                    <p class="author">James Clear</p>
-                    <p class="price">€16.99</p>
-                    <button class="btn add-to-cart" data-id="4" data-title="Atomic Habits" data-price="16.99">
-                        Add to Cart
-                    </button>
-                </article>
-
-                <!-- Book 5 - Harry Potter -->
-                <article class="book-card">
-                    <img class="harry-potter-image"
-                        src="images/book8.png"
-                        alt="Harry Potter">
-                    <h3>Harry Potter</h3>
-                    <p class="author">J.K. Rowling</p>
-                    <p class="price">€18.50</p>
-                    <button class="btn add-to-cart" data-id="5" data-title="Harry Potter" data-price="18.50">
-                        Add to Cart
-                    </button>
-                </article>
-
-                <!-- Book 6 - The Silent Patient -->
-                <article class="book-card">
-                    <img src="images/book9.png" alt="The Silent Patient">
-                    <h3>The Silent Patient</h3>
-                    <p class="author">Alex Michaelides</p>
-                    <p class="price">€13.99</p>
-                    <button class="btn add-to-cart" data-id="6" data-title="The Silent Patient" data-price="13.99">
-                        Add to Cart
-                    </button>
-                 </article>
-
-                <!-- Book 7 - It Ends With Us -->
-                <article class="book-card">
-                    <img src="images/book1.png" alt="It Ends With Us">
-                    <h3>It Ends With Us</h3>
-                    <p class="author">Colleen Hoover</p>
-                    <p class="price">€15.99</p>
-                    <button class="btn add-to-cart" data-id="7" data-title="It Ends With Us" data-price="15.99">
-                        Add to Cart
-                    </button>
-                </article>
-
-                <!-- Book 8 - The Psychology of Money -->
-                <article class="book-card">
-                    <img src="images/book2.png" alt="The Psychology of Money">
-                    <h3>The Psychology of Money</h3>
-                    <p class="author">Morgan Housel</p>
-                    <p class="price">€17.50</p>
-                    <button class="btn add-to-cart" data-id="8" data-title="The Psychology of Money" data-price="17.50">
-                        Add to Cart
-                    </button>
-                </article>
-
-                <!-- Book 9 - The Midnight Library -->
-                <article class="book-card">
-                    <img src="images/book3.png" alt="The Midnight Library">
-                    <h3>The Midnight Library</h3>
-                    <p class="author">Matt Haig</p>
-                    <p class="price">€14.99</p>
-                    <button class="btn add-to-cart" data-id="9" data-title="The Midnight Library" data-price="14.99">
-                        Add to Cart
-                    </button>
-                </article>
-
-            </div>
+        <!-- INTRODUCTION -->
+        <section class="books-intro">
+            <p class="editorial-label">THE CHAPTERONE COLLECTION</p>
+            <h1>Stories worth<br>getting lost in.</h1>
+            <p>
+                Discover stories, ideas and unforgettable worlds.
+                Find your next favourite book.
+            </p>
         </section>
+
+        <!-- FEATURED BOOK -->
+        <section class="featured-book-section">
+
+            <div class="featured-book-text">
+                <p class="editorial-label">BOOK OF THE MOMENT</p>
+
+                <h2>The Great Gatsby</h2>
+
+                <p class="featured-author">
+                    By F. Scott Fitzgerald
+                </p>
+
+                <p class="featured-description">
+                    A timeless story of ambition, love and the pursuit
+                    of the American Dream. Step into a world of mystery,
+                    elegance and unforgettable characters.
+                </p>
+
+                <p class="featured-price">€12.99</p>
+
+                <button class="btn add-to-cart"
+                    data-id="1"
+                    data-title="The Great Gatsby"
+                    data-price="12.99">
+                    Add to Cart
+                </button>
+            </div>
+
+            <div class="featured-book-image">
+                <img src="images/book4.png" alt="The Great Gatsby">
+            </div>
+
+        </section>
+
+        <!-- ALL BOOKS -->
+        <section class="all-books-section">
+
+            <div class="books-heading">
+                <div>
+                    <p class="editorial-label">EXPLORE OUR LIBRARY</p>
+                    <h2>Find your next chapter.</h2>
+                </div>
+
+                <p>Our collection</p>
+            </div>
+
+            <div class="search-section editorial-search">
+                <input
+                    type="text"
+                    id="search-book"
+                    placeholder="Search by book title or author...">
+            </div>
+
+            <div class="editorial-books-list">
+
+                <!-- BOOK 2 -->
+                <article class="book-card editorial-book">
+                    <img src="images/book5.png" alt="The Alchemist">
+
+                    <div class="editorial-book-info">
+                        <p class="editorial-label">FICTION</p>
+                        <h3>The Alchemist</h3>
+                        <p class="author">Paulo Coelho</p>
+                        <p class="book-description">
+                            A journey about following your dreams
+                            and discovering your purpose.
+                        </p>
+                    </div>
+
+                    <div class="editorial-book-action">
+                        <p class="price">€11.99</p>
+                        <button class="btn add-to-cart"
+                            data-id="2"
+                            data-title="The Alchemist"
+                            data-price="11.99">
+                            Add to Cart
+                        </button>
+                    </div>
+                </article>
+
+                <!-- BOOK 3 -->
+                <article class="book-card editorial-book">
+                    <img src="images/book6.png" alt="Pride and Prejudice">
+
+                    <div class="editorial-book-info">
+                        <p class="editorial-label">CLASSIC</p>
+                        <h3>Pride and Prejudice</h3>
+                        <p class="author">Jane Austen</p>
+                        <p class="book-description">
+                            A classic story of love, relationships
+                            and first impressions.
+                        </p>
+                    </div>
+
+                    <div class="editorial-book-action">
+                        <p class="price">€14.50</p>
+                        <button class="btn add-to-cart"
+                            data-id="3"
+                            data-title="Pride and Prejudice"
+                            data-price="14.50">
+                            Add to Cart
+                        </button>
+                    </div>
+                </article>
+
+                <!-- BOOK 4 -->
+                <article class="book-card editorial-book">
+                    <img src="images/book7.png" alt="Atomic Habits">
+
+                    <div class="editorial-book-info">
+                        <p class="editorial-label">PERSONAL DEVELOPMENT</p>
+                        <h3>Atomic Habits</h3>
+                        <p class="author">James Clear</p>
+                        <p class="book-description">
+                            Small changes, powerful habits
+                            and remarkable results.
+                        </p>
+                    </div>
+
+                    <div class="editorial-book-action">
+                        <p class="price">€16.99</p>
+                        <button class="btn add-to-cart"
+                            data-id="4"
+                            data-title="Atomic Habits"
+                            data-price="16.99">
+                            Add to Cart
+                        </button>
+                    </div>
+                </article>
+
+                <!-- BOOK 5 -->
+                <article class="book-card editorial-book">
+                    <img src="images/book8.png" alt="Harry Potter">
+
+                    <div class="editorial-book-info">
+                        <p class="editorial-label">FANTASY</p>
+                        <h3>Harry Potter</h3>
+                        <p class="author">J.K. Rowling</p>
+                        <p class="book-description">
+                            Enter a magical world filled with
+                            adventure and friendship.
+                        </p>
+                    </div>
+
+                    <div class="editorial-book-action">
+                        <p class="price">€18.50</p>
+                        <button class="btn add-to-cart"
+                            data-id="5"
+                            data-title="Harry Potter"
+                            data-price="18.50">
+                            Add to Cart
+                        </button>
+                    </div>
+                </article>
+
+                <!-- BOOK 6 -->
+                <article class="book-card editorial-book">
+                    <img src="images/book9.png" alt="The Silent Patient">
+
+                    <div class="editorial-book-info">
+                        <p class="editorial-label">THRILLER</p>
+                        <h3>The Silent Patient</h3>
+                        <p class="author">Alex Michaelides</p>
+                        <p class="book-description">
+                            A psychological mystery full of
+                            unexpected secrets.
+                        </p>
+                    </div>
+
+                    <div class="editorial-book-action">
+                        <p class="price">€13.99</p>
+                        <button class="btn add-to-cart"
+                            data-id="6"
+                            data-title="The Silent Patient"
+                            data-price="13.99">
+                            Add to Cart
+                        </button>
+                    </div>
+                </article>
+
+                <!-- BOOK 7 -->
+                <article class="book-card editorial-book">
+                    <img src="images/book1.png" alt="It Ends With Us">
+
+                    <div class="editorial-book-info">
+                        <p class="editorial-label">ROMANCE</p>
+                        <h3>It Ends With Us</h3>
+                        <p class="author">Colleen Hoover</p>
+                        <p class="book-description">
+                            An emotional story about relationships,
+                            difficult choices and new beginnings.
+                        </p>
+                    </div>
+
+                    <div class="editorial-book-action">
+                        <p class="price">€15.99</p>
+                        <button class="btn add-to-cart"
+                            data-id="7"
+                            data-title="It Ends With Us"
+                            data-price="15.99">
+                            Add to Cart
+                        </button>
+                    </div>
+                </article>
+
+                <!-- BOOK 8 -->
+                <article class="book-card editorial-book">
+                    <img src="images/book2.png" alt="The Psychology of Money">
+
+                    <div class="editorial-book-info">
+                        <p class="editorial-label">FINANCE</p>
+                        <h3>The Psychology of Money</h3>
+                        <p class="author">Morgan Housel</p>
+                        <p class="book-description">
+                            Explore how people think about money
+                            and make financial decisions.
+                        </p>
+                    </div>
+
+                    <div class="editorial-book-action">
+                        <p class="price">€17.50</p>
+                        <button class="btn add-to-cart"
+                            data-id="8"
+                            data-title="The Psychology of Money"
+                            data-price="17.50">
+                            Add to Cart
+                        </button>
+                    </div>
+                </article>
+
+                <!-- BOOK 9 -->
+                <article class="book-card editorial-book">
+                    <img src="images/book3.png" alt="The Midnight Library">
+
+                    <div class="editorial-book-info">
+                        <p class="editorial-label">FICTION</p>
+                        <h3>The Midnight Library</h3>
+                        <p class="author">Matt Haig</p>
+                        <p class="book-description">
+                            A magical story exploring life's
+                            possibilities and different paths.
+                        </p>
+                    </div>
+
+                    <div class="editorial-book-action">
+                        <p class="price">€14.99</p>
+                        <button class="btn add-to-cart"
+                            data-id="9"
+                            data-title="The Midnight Library"
+                            data-price="14.99">
+                            Add to Cart
+                        </button>
+                    </div>
+                </article>
+
+            </div>
+
+            <p id="no-books" class="no-books-message" style="display:none;">
+                No books found. Try another search.
+            </p>
+
+        </section>
+
     </main>
 
     <footer>
         <p>&copy; 2026 ChapterOne. All rights reserved.</p>
     </footer>
 
-    <script src="js/script.js"></script>
 </body>
-
 </html>
