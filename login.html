@@ -1,154 +1,28 @@
 <!DOCTYPE html>
-<html lang="sq">
-
+<html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <title>ChapterOne | Login</title>
-
+    <title>ChapterOne - Login</title>
     <link rel="stylesheet" href="css/style.css">
+    <script src="js/script.js" defer></script>
 </head>
-
 <body>
 
-    <!-- HEADER -->
-    <header>
+<header class="navbar">
+    <a href="index.html" class="logo">ChapterOne</a>
+    <nav class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="books.html">Books</a>
+        <a href="shop.html">Lifestyle Shop</a>
+        <a href="cart.html" class="cart-link">Cart (<span id="cart-count">0</span>)</a>
+        <a href="login.html" class="active">Login</a>
+        <a href="register.html">Register</a>
+    </nav>
+</header>
 
-        <nav class="navbar container">
-
-            <a href="index.html" class="logo">ChapterOne.</a>
-
-            <ul class="nav-links">
-
-                <li><a href="index.html">Home</a></li>
-
-                <li><a href="books.html">Books</a></li>
-
-                <li>
-                    <a href="cart.html" class="cart-link">
-                        Cart (<span id="cart-count">0</span>)
-                    </a>
-                </li>
-
-                <li><a href="login.html" class="active">Login</a></li>
-
-                <li><a href="register.html" class="btn">Register</a></li>
-
-            </ul>
-
-        </nav>
-
-    </header>
-
-
-    <!-- MAIN -->
-    <main class="container">
-
-        <section class="form-container">
-
-            <h2>Welcome Back!</h2>
-
-            <p style="text-align: center; margin-bottom: 25px;">
-                Login to your ChapterOne account.
-            </p>
-
-
-            <form id="login-form">
-
-                <!-- EMAIL -->
-                <div class="form-group">
-
-                    <label for="login-email">Email Address</label>
-
-                    <input
-                        type="email"
-                        id="login-email"
-                        placeholder="Enter your email"
-                        required
-                    >
-
-                </div>
-
-
-                <!-- PASSWORD -->
-                <div class="form-group">
-
-                    <label for="login-password">Password</label>
-
-                    <input
-                        type="password"
-                        id="login-password"
-                        placeholder="Enter your password"
-                        required
-                    >
-
-                    <label style="font-weight: normal; margin-top: 10px;">
-
-                        <input
-                            type="checkbox"
-                            id="show-login-password"
-                        >
-
-                        Show Password
-
-                    </label>
-
-                </div>
-
-
-                <!-- REMEMBER ME -->
-                <div class="form-group">
-
-                    <label style="font-weight: normal;">
-
-                        <input
-                            type="checkbox"
-                            id="remember-me"
-                        >
-
-                        Remember Me
-
-                    </label>
-
-                </div>
-
-
-                <!-- LOGIN BUTTON -->
-                <button type="submit" class="btn">
-                    Login
-                </button>
-
-
-                <p style="text-align: center; margin-top: 20px;">
-
-                    Don't have an account?
-
-                    <a href="register.html" style="color: #A47752;">
-                        Register here
-                    </a>
-
-                </p>
-
-            </form>
-
-        </section>
-
-    </main>
-
-
-    <!-- FOOTER -->
-    <footer>
-
-        <p>© 2026 ChapterOne. All rights reserved.</p>
-
-        <p>Every story begins somewhere.</p>
-
-    </footer>
-
-
-    <script src="js/script.js"></script>
-
-</body>
-
-</html>
+<main class="auth-section">
+    <div class="auth-box">
+        <p class="eyebrow">WELCOME BACK</p>
+        <h1>Login</h1>
+        <p class="auth-description">Log in to your ChapterOne account.</p>
