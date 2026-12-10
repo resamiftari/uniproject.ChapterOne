@@ -1,0 +1,164 @@
+/* =====================================
+   CHAPTERONE - GENERAL SETTINGS
+===================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #F7F2E9;
+    color: #3D3028;
+    line-height: 1.6;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+button,
+input,
+select {
+    font: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+img {
+    display: block;
+    max-width: 100%;
+}
+
+/* =====================================
+   NAVIGATION BAR
+===================================== */
+
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 7%;
+    background-color: #3D3028;
+    color: #FFFFFF;
+    flex-wrap: wrap;
+    gap: 18px;
+}
+
+.logo {
+    font-family: Georgia, serif;
+    font-size: 29px;
+    font-weight: bold;
+    letter-spacing: 1px;
+    color: #F1D9BE;
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+    flex-wrap: wrap;
+}
+
+.nav-links a {
+    color: #F7F2E9;
+    font-size: 14px;
+    transition: color 0.3s;
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+    color: #D9AD83;
+}
+
+.cart-link span {
+    color: #E8C9A5;
+    font-weight: bold;
+}
+
+/* =====================================
+   BUTTONS
+===================================== */
+
+.btn {
+    display: inline-block;
+    padding: 12px 23px;
+    border: none;
+    border-radius: 3px;
+    background-color: #8B6347;
+    color: #FFFFFF;
+    font-size: 14px;
+    transition: background-color 0.3s, transform 0.3s;
+}
+
+.btn:hover {
+    background-color: #654630;
+    transform: translateY(-2px);
+}
+
+/* =====================================
+   GENERAL PAGE LAYOUT
+===================================== */
+
+.page-section {
+    width: 86%;
+    max-width: 1200px;
+    margin: 65px auto;
+}
+
+.page-intro {
+    text-align: center;
+    margin-bottom: 45px;
+}
+
+.page-intro h1 {
+    font-family: Georgia, serif;
+    font-size: 45px;
+    font-weight: normal;
+    line-height: 1.2;
+    margin: 12px 0;
+}
+
+.page-intro > p:last-child {
+    color: #79695C;
+}
+
+.eyebrow {
+    color: #9A7456;
+    font-size: 11px;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+.section-heading {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.section-heading h2 {
+    font-family: Georgia, serif;
+    font-size: 34px;
+    font-weight: normal;
+    margin: 8px 0;
+}
+
+.text-link {
+    display: inline-block;
+    color: #8B6347;
+    font-weight: bold;
+    margin-top: 12px;
+}
+
+.text-link:hover {
+    text-decoration: underline;
+}
+
