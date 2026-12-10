@@ -162,3 +162,140 @@ img {
     text-decoration: underline;
 }
 
+/* =====================================
+   HOME PAGE - WELCOME SECTION
+===================================== */
+
+.home-welcome {
+    display: grid;
+    grid-template-columns: 260px 1fr;
+    align-items: center;
+    gap: 35px;
+    padding: 25px;
+    margin-bottom: 55px;
+    background-color: #FFFFFF;
+    border: 1px solid #E8DED1;
+}
+
+.home-welcome-image img {
+    width: 100%;
+    height: 280px;
+    object-fit: cover;
+}
+
+.home-welcome-text h2,
+.home-shop-intro h2 {
+    font-family: Georgia, serif;
+    font-size: 29px;
+    font-weight: normal;
+    margin: 8px 0 12px;
+}
+
+.home-welcome-text p:not(.book-category) {
+    color: #79695C;
+    margin-bottom: 20px;
+}
+
+/* =====================================
+   HOME PAGE - FEATURED BOOKS
+===================================== */
+
+.home-featured {
+    margin-top: 55px;
+}
+
+.home-more {
+    text-align: center;
+    margin-top: 30px;
+}
+
+/* =====================================
+   HOME PAGE - SHOP INTRODUCTION
+===================================== */
+
+.home-shop-intro {
+    margin-top: 60px;
+    padding: 40px 25px;
+    text-align: center;
+    background-color: #EDE3D5;
+}
+
+.home-shop-intro h2 {
+    margin-top: 10px;
+}
+
+.home-shop-intro p:not(.eyebrow) {
+    max-width: 600px;
+    margin: 10px auto 20px;
+    color: #79695C;
+}
+
+/* =====================================
+   FOOTER
+===================================== */
+
+.footer {
+    padding: 38px 20px;
+    text-align: center;
+    background-color: #3D3028;
+    color: #E9DFD0;
+}
+
+.footer-logo {
+    display: inline-block;
+    margin-bottom: 8px;
+    font-family: Georgia, serif;
+    font-size: 26px;
+    color: #F1D9BE;
+}
+
+.footer p {
+    font-size: 13px;
+}
+
+.copyright {
+    margin-top: 18px;
+    color: #BDAA98;
+}
+
+/* =====================================
+   RESPONSIVE - SHARED AND HOME
+===================================== */
+
+@media (max-width: 768px) {
+
+    .navbar {
+        flex-direction: column;
+        text-align: center;
+        padding: 20px 5%;
+    }
+
+    .nav-links {
+        justify-content: center;
+        gap: 13px 19px;
+    }
+
+    .page-section {
+        width: 90%;
+    }
+
+    .home-welcome {
+        grid-template-columns: 1fr;
+    }
+
+    .home-welcome-image img {
+        height: 230px;
+    }
+}
+
+@media (max-width: 520px) {
+
+    .page-section {
+        width: 92%;
+        margin: 40px auto;
+    }
+
+    .page-intro h1 {
+        font-size: 34px;
+    }
+}
