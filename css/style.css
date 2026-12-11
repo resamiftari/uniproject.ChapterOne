@@ -299,3 +299,152 @@ img {
         font-size: 34px;
     }
 }
+
+/* =====================================
+   BOOKS - SEARCH
+===================================== */
+
+.search-area {
+    max-width: 600px;
+    margin: 0 auto 40px;
+}
+
+.search-area input {
+    width: 100%;
+    padding: 14px 16px;
+    border: 1px solid #D7C7B6;
+    background-color: #FFFFFF;
+    color: #3D3028;
+    outline: none;
+}
+
+.search-area input:focus {
+    border-color: #8B6347;
+}
+
+/* =====================================
+   BOOKS - LIST LAYOUT
+===================================== */
+
+.book-list {
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+}
+
+.editorial-book {
+    display: grid;
+    grid-template-columns: 260px 1fr;
+    align-items: center;
+    gap: 35px;
+    padding: 25px;
+    background-color: #FFFFFF;
+    border: 1px solid #E8DED1;
+    transition: box-shadow 0.3s;
+}
+
+.editorial-book:hover {
+    box-shadow: 0 8px 24px rgba(61, 48, 40, 0.08);
+}
+
+.editorial-book > img {
+    width: 100%;
+    height: 290px;
+    padding: 12px;
+    object-fit: contain;
+    background-color: #F7F2E9;
+}
+
+.editorial-book-info h2 {
+    font-family: Georgia, serif;
+    font-size: 29px;
+    font-weight: normal;
+    margin: 5px 0;
+}
+
+.book-category {
+    color: #A47752;
+    font-size: 10px;
+    font-weight: bold;
+    letter-spacing: 1.5px;
+    margin-bottom: 7px;
+}
+
+.author {
+    color: #88796D;
+    font-size: 13px;
+    margin-bottom: 10px;
+}
+
+.book-description {
+    max-width: 650px;
+    margin: 12px 0;
+    color: #79695C;
+}
+
+.price {
+    color: #6D4E37;
+    font-weight: bold;
+    margin: 12px 0;
+}
+
+/* =====================================
+   BOOK CARDS
+===================================== */
+
+.book-card {
+    transition: box-shadow 0.3s;
+}
+
+.book-card:hover {
+    box-shadow: 0 8px 24px rgba(61, 48, 40, 0.08);
+}
+
+/* =====================================
+   EMPTY BOOK MESSAGE
+===================================== */
+
+.empty-message {
+    padding: 30px;
+    text-align: center;
+    color: #88796D;
+}
+
+.hidden {
+    display: none !important;
+}
+
+/* =====================================
+   BOOKS - RESPONSIVE
+===================================== */
+
+@media (max-width: 900px) {
+
+    .editorial-book {
+        grid-template-columns: 210px 1fr;
+        gap: 25px;
+    }
+}
+
+@media (max-width: 768px) {
+
+    .editorial-book {
+        grid-template-columns: 1fr;
+    }
+
+    .editorial-book > img {
+        max-width: 260px;
+        margin: 0 auto;
+    }
+}
+
+@media (max-width: 520px) {
+
+    .editorial-book {
+        padding: 18px;
+    }
+
+    .editorial-book-info h2 {
+        font-size: 25px;
+    }
+}
