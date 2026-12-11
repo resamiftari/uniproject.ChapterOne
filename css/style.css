@@ -601,3 +601,45 @@ img {
     font-weight: bold;
 }
 
+.auth-box input {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid #D7C7B6;
+    outline: none;
+}
+
+.auth-box input:focus {
+    border-color: #8B6347;
+}
+
+.auth-btn {
+    width: 100%;
+    margin-top: 23px;
+}
+
+.auth-switch {
+    margin-top: 22px;
+    text-align: center;
+    font-size: 13px;
+}
+
+.auth-switch a {
+    color: #8B6347;
+    font-weight: bold;
+}
+
+.form-message {
+    margin-top: 12px;
+    font-size: 13px;
+}
+
+/* =====================================
+   LOGIN - RESPONSIVE
+===================================== */
+
+@media (max-width: 520px) {
+
+    .auth-box {
+        padding: 28px 22px;
+    }
+}
