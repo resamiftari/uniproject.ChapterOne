@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ChapterOne - Lifestyle Shop</title>
+    <link rel="stylesheet" href="css/style.css">
+    <script src="js/script.js" defer></script>
+</head>
+<body>
+
+<header class="navbar">
+    <a href="index.html" class="logo">ChapterOne</a>
+    <nav class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="books.html">Books</a>
+        <a href="shop.html" class="active">Lifestyle Shop</a>
+        <a href="cart.html" class="cart-link">Cart (<span id="cart-count">0</span>)</a>
+        <a href="login.html">Login</a>
+        <a href="register.html">Register</a>
+    </nav>
+</header>
+
+<main class="page-section">
+
+    <section class="page-intro">
+        <p class="eyebrow">THE CHAPTERONE COLLECTION</p>
+        <h1>Lifestyle Shop</h1>
+        <p>Little details that make everyday life more beautiful.</p>
+    </section>
+
+    <div class="shop-controls">
+        <input type="text" id="shop-search" placeholder="Search products...">
+
+        <select id="shop-category">
+            <option value="all">All Categories</option>
+            <option value="notebooks">Notebooks</option>
+            <option value="candles">Candles</option>
+            <option value="bookmarks">Bookmarks</option>
+        </select>
+    </div>
+
+    <section class="book-list" id="product-grid">
+
+        <article class="editorial-book product-card" data-category="notebooks">
+            <img src="images/notebook1.png" alt="Classic Beige Notebook">
+
+            <div class="editorial-book-info">
+                <p class="book-category">NOTEBOOKS</p>
+                <h2>Classic Beige Notebook</h2>
+                <p class="book-description">
+                    A simple and elegant notebook for your everyday notes and ideas.
+                </p>
+                <p class="price">€8.99</p>
+
+                <button class="btn add-to-cart"
+                    data-id="101"
+                    data-title="Classic Beige Notebook"
+                    data-price="8.99">
+                    Add to Cart
+                </button>
+            </div>
+        </article>
+
+        <article class="editorial-book product-card" data-category="notebooks">
+            <img src="images/notebook2.png" alt="Daily Planner">
+
+            <div class="editorial-book-info">
+                <p class="book-category">NOTEBOOKS</p>
+                <h2>Daily Planner</h2>
+                <p class="book-description">
+                    Keep your plans, tasks and daily goals organized.
+                </p>
+                <p class="price">€11.99</p>
+
+                <button class="btn add-to-cart"
+                    data-id="102"
+                    data-title="Daily Planner"
+                    data-price="11.99">
+                    Add to Cart
+                </button>
+            </div>
+        </article>
