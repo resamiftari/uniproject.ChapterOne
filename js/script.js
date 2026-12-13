@@ -60,3 +60,118 @@ document.querySelectorAll(".add-to-cart").forEach(button => {
         }, 1000);
     });
 });
+/* 
+   CART PAGE
+ */
+
+function displayCart() {
+    const cartItemsContainer = document.getElementById("cart-items");
+
+    if (!cartItemsContainer) {
+        return;
+    }
+
+    const cart = getCart();
+
+    cartItemsContainer.innerHTML = "";
+
+    if (cart.length === 0) {
+        cartItemsContainer.innerHTML = `
+            <div class="empty-message">
+                <h2>Your cart is empty.</h2>
+                <p>Explore our books and lifestyle products.</p>
+            </div>
+        `;
+    } else {
+        cart.forEach(item => {
+            const cartItem = document.createElement("div");
+            cartItem.className = "cart-item";
+
+            cartItem.innerHTML = `
+                <div>
+                    <h3>${item.title}</h3>
+                    <p>€${item.price.toFixed(2)} each</p>
+
+                    <div class="cart-item-actions">
+                        <button class="quantity-btn decrease-btn"
+                            data-id="${item.id}">−</button>
+
+                        <span>${item.quantity}</span>
+
+                        <button class="quantity-btn increase-btn"
+                            data-id="${item.id}">+</button>
+
+                        <button class="remove-btn"
+                            data-id="${item.id}">Remove</button>
+                    </div>
+                </div>
+
+                <p class="cart-item-price">
+                    €${(item.price * item.quantity).toFixed(2)}
+                </p>
+            `;
+
+            cartItemsContainer.appendChild(cartItem);
+        });
+    }
+
+    updateCartTotal();
+    updateCartCount();
+}
+
+function updateCartTotal() {
+    const totalElement = document.getElementById("cart-total");
+
+    if (!totalElement) {
+        return;
+    }
+
+    const cart = getCart();
+
+    const total = cart.reduce((sum, item) => {
+        return sum + item.price * item.quantity;
+    }, 0);
+
+    totalElement.textContent = `€${total.toFixed(2)}`;
+}
+
+const cartItemsContainer = document.getElementById("cart-items");
+
+if (cartItemsContainer) {
+    cartItemsContainer.addEventListener("click", function (event) {
+        const id = event.target.dataset.id;
+
+        if (!id) {
+            return;
+        }
+
+        let cart = getCart();
+
+        if (event.target.classList.contains("increase-btn")) {
+            const item = cart.find(item => item.id === id);
+
+            if (item) {
+                item.quantity++;
+            }
+        }
+
+        if (event.target.classList.contains("decrease-btn")) {
+            const item = cart.find(item => item.id === id);
+
+            if (item) {
+                item.quantity--;
+
+                if (item.quantity <= 0) {
+                    cart = cart.filter(item => item.id !== id);
+                }
+            }
+        }
+
+        if (event.target.classList.contains("remove-btn")) {
+            cart = cart.filter(item => item.id !== id);
+        }
+
+        saveCart(cart);
+        displayCart();
+    });
+}
