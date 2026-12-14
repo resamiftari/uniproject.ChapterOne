@@ -175,3 +175,27 @@ if (cartItemsContainer) {
         displayCart();
     });
 }
+
+/* 
+   CHECKOUT BUTTON
+ */
+
+const checkoutButton = document.getElementById("checkout-btn");
+
+if (checkoutButton) {
+    checkoutButton.addEventListener("click", function () {
+        const cart = getCart();
+
+        if (cart.length === 0) {
+            alert("Your cart is empty!");
+            return;
+        }
+
+        alert("Thank you! Your order has been prepared.");
+
+        localStorage.removeItem(CART_KEY);
+
+        displayCart();
+        updateCartCount();
+    });
+}
