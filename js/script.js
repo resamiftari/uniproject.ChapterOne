@@ -284,3 +284,95 @@ if (shopSearch) {
 if (shopCategory) {
     shopCategory.addEventListener("change", filterShopProducts);
 }
+
+/* 
+   HOME PAGE SLIDER
+*/
+
+const slides = document.querySelectorAll(".slide");
+
+if (slides.length > 0) {
+    let currentSlide = 0;
+
+    function showSlide(index) {
+        slides.forEach(slide => {
+            slide.classList.remove("active");
+        });
+
+        slides[index].classList.add("active");
+    }
+
+    const nextButton = document.getElementById("next-slide");
+    const previousButton = document.getElementById("prev-slide");
+
+    if (nextButton) {
+        nextButton.addEventListener("click", function () {
+            currentSlide++;
+
+            if (currentSlide >= slides.length) {
+                currentSlide = 0;
+            }
+
+            showSlide(currentSlide);
+        });
+    }
+
+    if (previousButton) {
+        previousButton.addEventListener("click", function () {
+            currentSlide--;
+
+            if (currentSlide < 0) {
+                currentSlide = slides.length - 1;
+            }
+
+            showSlide(currentSlide);
+        });
+    }
+}
+
+/* 
+   REGISTER
+*/
+
+const registerForm = document.getElementById("register-form");
+
+if (registerForm) {
+    registerForm.addEventListener("submit", function (event) {
+        event.preventDefault();
+
+        const name = document.getElementById("register-name").value.trim();
+        const email = document.getElementById("register-email").value.trim().toLowerCase();
+        const password = document.getElementById("register-password").value;
+        const confirmPassword = document.getElementById("confirm-password").value;
+        const message = document.getElementById("register-message");
+
+        if (password !== confirmPassword) {
+            message.textContent = "Passwords do not match.";
+            message.style.color = "#A33B32";
+            return;
+        }
+
+        let users = JSON.parse(localStorage.getItem("chapterOneUsers")) || [];
+
+        const existingUser = users.find(user => user.email === email);
+
+        if (existingUser) {
+            message.textContent = "This email is already registered.";
+            message.style.color = "#A33B32";
+            return;
+        }
+
+        users.push({
+            name: name,
+            email: email,
+            password: password
+        });
+
+        localStorage.setItem("chapterOneUsers", JSON.stringify(users));
+
+        message.textContent = "Account created successfully! You can now login.";
+        message.style.color = "#47734A";
+
+        registerForm.reset();
+    });
+}
