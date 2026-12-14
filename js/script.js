@@ -235,3 +235,52 @@ if (bookSearch) {
         }
     });
 }
+
+/* 
+   SHOP SEARCH AND CATEGORY FILTER
+ */
+
+const shopSearch = document.getElementById("shop-search");
+const shopCategory = document.getElementById("shop-category");
+
+function filterShopProducts() {
+    const searchValue = shopSearch ? shopSearch.value.toLowerCase() : "";
+    const selectedCategory = shopCategory ? shopCategory.value : "all";
+
+    const products = document.querySelectorAll(".product-card");
+
+    let visibleProducts = 0;
+
+    products.forEach(product => {
+        const title = product.querySelector("h3").textContent.toLowerCase();
+        const category = product.dataset.category;
+
+        const matchesSearch = title.includes(searchValue);
+
+        const matchesCategory =
+            selectedCategory === "all" ||
+            category === selectedCategory;
+
+        const shouldShow = matchesSearch && matchesCategory;
+
+        product.style.display = shouldShow ? "" : "none";
+
+        if (shouldShow) {
+            visibleProducts++;
+        }
+    });
+
+    const noProducts = document.getElementById("no-products");
+
+    if (noProducts) {
+        noProducts.classList.toggle("hidden", visibleProducts !== 0);
+    }
+}
+
+if (shopSearch) {
+    shopSearch.addEventListener("input", filterShopProducts);
+}
+
+if (shopCategory) {
+    shopCategory.addEventListener("change", filterShopProducts);
+}
