@@ -199,3 +199,39 @@ if (checkoutButton) {
         updateCartCount();
     });
 }
+
+/* 
+   BOOK SEARCH
+ */
+
+const bookSearch = document.getElementById("search-book");
+
+if (bookSearch) {
+    bookSearch.addEventListener("input", function () {
+        const searchValue = this.value.toLowerCase();
+
+        const books = document.querySelectorAll(".book-card");
+        let visibleBooks = 0;
+
+        books.forEach(book => {
+            const title = book.querySelector("h2, h3")?.textContent.toLowerCase() || "";
+            const author = book.querySelector(".author")?.textContent.toLowerCase() || "";
+
+            const matches =
+                title.includes(searchValue) ||
+                author.includes(searchValue);
+
+            book.style.display = matches ? "" : "none";
+
+            if (matches) {
+                visibleBooks++;
+            }
+        });
+
+        const noBooks = document.getElementById("no-books");
+
+        if (noBooks) {
+            noBooks.classList.toggle("hidden", visibleBooks !== 0);
+        }
+    });
+}
