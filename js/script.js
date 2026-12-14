@@ -252,7 +252,7 @@ function filterShopProducts() {
     let visibleProducts = 0;
 
     products.forEach(product => {
-        const title = product.querySelector("h3").textContent.toLowerCase();
+        const title = product.querySelector("h2, h3")?.textContent.toLowerCase() || "";
         const category = product.dataset.category;
 
         const matchesSearch = title.includes(searchValue);
@@ -376,3 +376,9 @@ if (registerForm) {
         registerForm.reset();
     });
 }
+/*
+   INITIALIZE CART
+*/
+
+displayCart();
+updateCartCount();
