@@ -376,9 +376,42 @@ if (registerForm) {
         registerForm.reset();
     });
 }
-/*
-   INITIALIZE CART
-*/
 
-displayCart();
+
+/* 
+   LOGIN
+ */
+
+const loginForm = document.getElementById("login-form");
+
+if (loginForm) {
+    loginForm.addEventListener("submit", function (event) {
+        event.preventDefault();
+
+        const email = document.getElementById("login-email").value.trim().toLowerCase();
+        const password = document.getElementById("login-password").value;
+        const message = document.getElementById("login-message");
+
+        const users = JSON.parse(localStorage.getItem("chapterOneUsers")) || [];
+
+        const foundUser = users.find(user => {
+            return user.email === email && user.password === password;
+        });
+
+        if (foundUser) {
+            message.textContent = `Welcome, ${foundUser.name}!`;
+            message.style.color = "#47734A";
+        } else {
+            message.textContent = "Incorrect email or password.";
+            message.style.color = "#A33B32";
+        }
+    });
+}
+
+/* =====================================
+   INITIALIZE WEBSITE
+===================================== */
+
 updateCartCount();
+displayCart();
+
